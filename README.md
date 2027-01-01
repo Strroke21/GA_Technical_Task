@@ -136,8 +136,21 @@ python3 ~/GA_Technical_Task/src/csrt_tracker.py
 
 ![alt text](https://github.com/Strroke21/GA_Technical_Task/blob/main/gnc-diagram.png)
 
+## Results
+- Target Position: (390, 140)
+- Total Distance Travelled in Terminal Phase: 430.3 meters
+- X_error: 3.54 meters
+- Y_error: 2.15 meters
+
+### Trajectory Plot (3D)
+
 [Open Interactive 3D Trajectory Viewer](https://raw.githack.com/Strroke21/GA_Technical_Task/main/target_trajectory_20270101_214936.html)
 ![alt text](https://github.com/Strroke21/GA_Technical_Task/blob/main/3d_trajectory.png)
+
+### Attitude (RPY)
+
+![alt text](https://github.com/Strroke21/GA_Technical_Task/blob/main/uav_attitude_20270101_211355.png)
+
 
 
 
