@@ -3,6 +3,7 @@
 ## System Requirements 
 ```
 Ubuntu 24.04 with ros2 Jazzy
+Gazebo garden/harmonic
 
 ```
 
@@ -60,10 +61,10 @@ sudo make install
 
 ## Assumptions made for Terminal Guidance 
 
-** True Height (drone altitude above ground) above ground is always known
-** GNSS data is not available (not being used)
-** Camera gimbal is locked at 45 deg Pitch, 0 deg Roll, 0 deg Yaw
-** drone's max tilt angle is 45 deg in RPY.
+- True Height (drone altitude above ground) above ground is always known
+- GNSS data is not available (not being used)
+- Camera gimbal is locked at 45 deg Pitch, 0 deg Roll, 0 deg Yaw
+- drone's max tilt angle is 45 deg in RPY.
 
 
 
