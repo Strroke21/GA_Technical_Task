@@ -1,5 +1,7 @@
 # Terminal Guidance for UAVs
 
+![Terminal Guidance](https://github.com/Strroke21/GA_Technical_Task/blob/main/kamikaze.gif)
+
 ## System Requirements 
 ```
 Ubuntu 24.04 with ros2 Jazzy
