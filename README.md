@@ -71,6 +71,7 @@ sudo make install
 ![alt text](https://github.com/Strroke21/GA_Technical_Task/blob/main/gnc-diagram.png)
 
 [Open Interactive 3D Trajectory Viewer](https://raw.githack.com/Strroke21/GA_Technical_Task/main/target_trajectory_20270101_214936.html)
+![alt text](https://github.com/Strroke21/GA_Technical_Task/blob/main/3d_trajectory.png)
 
 
 
