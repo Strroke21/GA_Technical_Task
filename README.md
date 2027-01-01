@@ -65,6 +65,68 @@ sudo make install
 - GNSS data is not available (not being used)
 - Camera gimbal is locked at 45 deg Pitch, 0 deg Roll, 0 deg Yaw
 - drone's max tilt angle is 45 deg in RPY.
+- iris_arducopter is being used.
+
+## Install and run
+
+```
+
+# Install and Source the Workspace
+
+cd 
+
+git clone https://github.com/Strroke21/GA_Technical_Task
+
+cd ~/GA_Technical_Task/
+
+colcon build
+
+echo "source ~/GA_Technical_Task/install/setup.bash" >> ~/.bashrc
+
+source ~/.bashrc
+
+#clone this repo for exact world files of gazebo
+
+https://github.com/Strroke21/Ardupilot-PX4-Gazebo
+
+sudo apt update
+sudo apt install -y \
+    libgstreamer1.0-dev \
+    libgstreamer-plugins-base1.0-dev
+
+cd ~/Ardupilot-PX4-Gazebo.git/ardupilot_gazebo
+
+mkdir build && cd build
+
+cmake ..
+make -j$(nproc)
+sudo make install
+
+
+echo 'export GZ_SIM_SYSTEM_PLUGIN_PATH=$HOME/Ardupilot-PX4-Gazebo/ardupilot_gazebo/build:$GZ_SIM_SYSTEM_PLUGIN_PATH' >> ~/.bashrc
+echo 'export GZ_SIM_RESOURCE_PATH=$GZ_SIM_RESOURCE_PATH:$HOME/Ardupilot-PX4-Gazebo/ardupilot_gazebo/worlds:$HOME/Ardupilot-PX4-Gazebo/ardupilot_gazebo/models:$HOME/Ardupilot-PX4-Gazebo/PX4-gazebo-models/worlds:$HOME/Ardupilot-PX4-Gazebo/PX4-gazebo-models/models' >> ~/.bashrc
+
+# run gazebo 
+
+gz sim -r -v4 anti_drone.sdf
+
+# run ardupilot sitl 
+
+sim_vehicle.py -v copter --model JSON -I1
+
+# Run the node for gazebo camera using ros2 (in one terminal)
+
+ros2 run sensor-bridge sensors
+
+# Run Terminal guidance target tracking (another terminal) #cpp version
+
+ros2 run sensor-bridge target_tracker
+
+# for python version run (which serves same purpose)
+
+python3 ~/GA_Technical_Task/src/csrt_tracker.py
+
+```
 
 ## Terminal Guidance Control System
 
