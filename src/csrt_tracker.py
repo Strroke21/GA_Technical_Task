@@ -70,6 +70,7 @@ class ImageSubscriber(Node):
 
         self.publisher = self.create_publisher(Image, "/Target_Tracker",1)
         self.trajectory_publisher = self.create_publisher(PoseStamped, "/Target_Trajectory",1)
+        self.attitude_publisher = self.create_publisher(PoseStamped, "/uav_Attitude",1)
 
     def image_callback(self, msg):
         global latest_frame
@@ -91,6 +92,15 @@ def publish_trajectory(self,vehicle):
     msg.pose.position.z = pos[2]
     self.trajectory_publisher.publish(msg)
 
+def publish_attitude(self,vehicle):
+    att = vehicle.recv_match(type='ATTITUDE', blocking=True)
+    msg = PoseStamped()
+    msg.header.stamp = self.get_clock().now().to_msg()
+    msg.header.frame_id = "drone"
+    msg.pose.position.x = float(att.roll*180.0/math.pi) #attitude in degrees
+    msg.pose.position.y = float(att.pitch*180.0/math.pi)
+    msg.pose.position.z = float(att.yaw*180.0/math.pi)
+    self.attitude_publisher.publish(msg)
 
 def filter_distance(distance, threshold=0.5):
     global history
@@ -371,7 +381,7 @@ roll_pid = Roll_PID(kp=0.25, ki=0.3, kd=0.8, out_limit=0.9, i_limit=0.5, d_filte
 # MAIN TRACKER LOOP (CSRT)
 # ================================================================
 def main():
-    vehicle = connect('tcp:127.0.0.1:5773')
+    vehicle = connect('tcp:127.0.0.1:5772')
     enable_data_stream(vehicle, 100)
 
     # ---- ROS2 SETUP ----
@@ -502,6 +512,7 @@ def main():
                 
                 publish_image(node, frame) #image tracker
                 publish_trajectory(node, vehicle) #publish trajectory   
+                publish_attitude(node, vehicle) #publish attitude
                         
             else:
                 tracking = False
