@@ -138,6 +138,8 @@ python3 ~/GA_Technical_Task/src/csrt_tracker.py
 
 ## Results
 - Target Position: (390, 140)
+- Terminal Guidance starting altitude: 135 meters
+- Final Altitude at impact: 10.23 meters
 - Total Distance Travelled in Terminal Phase: 430.3 meters
 - X_error: 3.54 meters
 - Y_error: 2.15 meters
