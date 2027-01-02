@@ -1,7 +1,7 @@
 # Terminal Guidance for UAVs
 
 <p align="center">
-  <img src="https://github.com/Strroke21/GA_Technical_Task/blob/main/kamikaze.gif" alt="Terminal Guidance" width="500" />
+  <img src="https://github.com/Strroke21/GA_Technical_Task/blob/main/kamikaze2.gif" alt="Terminal Guidance" width="500" />
 </p>
 
 ## System Requirements 
