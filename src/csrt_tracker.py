@@ -475,9 +475,8 @@ def main():
 
                 #effective vertical error
                 theta2 = theta + y_angle - drone_pitch #theta (positive is downward tilt of camera) + y_angle (from image positive is downward) - drone_pitch (positive is nose up)
-                slant_dist = (alt* math.sqrt(1.0 + math.tan(x_angle)**2)/ math.sin(theta2))
+                slant_dist = (alt* math.sqrt(1.0 + math.tan(x_angle)**2)/ math.sin(theta2)) #1 is added to avoid division by zero when x_angle is 0.0 (target is in center of image)
                 horizontal_dist = filter_distance(slant_dist * math.cos(theta2))
-                dist_error = horizontal_dist-1 
                 now = time.time()
                 roll_cmd = roll_pid.update(error_x,now)
                 current_climb_rate = climb_estimator.update(alt, now)
@@ -491,7 +490,7 @@ def main():
                 rc_pitch, rc_throttle = landing_controller(horizontal_dist, alt, start_h_dist, start_alt)
 
                 print(f"Normal Distance: {slant_dist:.2f} m Horizontal Distance: {horizontal_dist:.2f} m Forward Speed: {abs(current_forward_speed):.2f} m/s climb rate: {current_climb_rate:.2f} m/s.")
-                print(f"RC Roll={rc_roll}, Pitch={rc_pitch}, Throttle={rc_throttle}, Altitude={alt:.2f} m Yaw: {rc_yaw} Distance to Target: {abs(dist_error):.2f} m")
+                print(f"RC Roll={rc_roll}, Pitch={rc_pitch}, Throttle={rc_throttle}, Altitude={alt:.2f} m Yaw: {rc_yaw} Distance to Target: {abs(horizontal_dist):.2f} m")
                 
                 if (abs(error_x) > px_error_threshold) and (alt>terminal_altitude) :
 
