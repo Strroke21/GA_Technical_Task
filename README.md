@@ -1,4 +1,4 @@
-# Terminal Guidance for UAVs
+# Vision-Based, GNSS-Denied Terminal Guidance with Altitude-Aided Target-Relative Estimation and PID Control.
 
 <p align="center">
   <img src="https://github.com/Strroke21/GA_Technical_Task/blob/main/kamikaze2.gif" alt="Terminal Guidance" width="500" />
@@ -67,7 +67,7 @@ sudo make install
 
 - True Height (drone altitude above ground) above ground is always known
 - GNSS data is not available (not being used)
-- Camera gimbal is locked at 45 deg Pitch, 0 deg Roll, 0 deg Yaw
+- Camera gimbal is locked at 15 deg Pitch, 0 deg Roll, 0 deg Yaw
 - drone's max tilt angle is 45 deg in RPY.
 - iris_arducopter is being used.
 
