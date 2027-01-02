@@ -474,7 +474,7 @@ def main():
                 drone_pitch = vehicle.recv_match(type='ATTITUDE', blocking=True).pitch
 
                 #effective vertical error
-                theta2 = theta + y_angle - drone_pitch
+                theta2 = theta + y_angle - drone_pitch #theta (positive is downward tilt of camera) + y_angle (from image positive is downward) - drone_pitch (positive is nose up)
                 slant_dist = (alt* math.sqrt(1.0 + math.tan(x_angle)**2)/ math.sin(theta2))
                 horizontal_dist = filter_distance(slant_dist * math.cos(theta2))
                 dist_error = horizontal_dist-1 
